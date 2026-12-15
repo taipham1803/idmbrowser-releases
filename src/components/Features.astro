@@ -1,0 +1,31 @@
+---
+import Ill from './Ill.astro';
+const items = [
+  ['shield', 'Ad & tracker blocking', 'Built in and always on. A shield shows how many ads and trackers were blocked on every page.'],
+  ['wave', 'Background playback', 'Keep listening when you go Home, switch apps or lock the screen. Lock-screen and Control Center controls, plus Picture-in-Picture.'],
+  ['pill', 'One-tap download pill', 'A floating Download pill appears at the top-right of videos on a page. Pick quality, or save audio only.'],
+  ['rows', 'Download manager', 'Pause, resume, queue, run in parallel and auto-resume. Progress follows you to the Lock Screen with Live Activities.'],
+  ['hand', 'Left-hand mode', 'Mirrors the toolbar and player controls for your left thumb. The download pill moves to the left corner.'],
+  ['vault', 'Private Vault', 'Lock saved files behind Face ID. Plus private tabs that leave nothing behind. (Pro)'],
+];
+---
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Features</span><h2>Everything a browser should be. <span class="grad-text">And more.</span></h2><p>Fast, private and built around the way you watch and listen on iPhone.</p></div>
+    <div class="features">
+      {items.map(([k, t, d], i) => (
+        <article class="card feat reveal" style={`--d:${(i % 3) * 0.08}s`}>
+          <Ill kind={k} /><h3>{t}</h3><p>{d}</p>
+        </article>
+      ))}
+    </div>
+    <p class="muted reveal" style="text-align:center;margin-top:32px">Library and offline player with playlists, sleep timer, speeds and resume position · export to Files or Photos · dark and light mode · 5 alternate app icons · animated tips and an in-app guide.</p>
+  </div>
+  <script>
+    const el = document.querySelector('[data-count]');
+    if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let n = 27;
+      setInterval(() => { n += 1 + Math.floor(Math.random() * 3); if (n > 99) n = 12; el.textContent = String(n); }, 1400);
+    }
+  </script>
+</section>

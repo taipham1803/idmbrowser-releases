@@ -1,0 +1,15 @@
+---
+import { u } from '../lib/url';
+import { APP_NAME, DEVELOPER, CONTACT_EMAIL } from '../config';
+---
+<footer>
+  <div class="wrap">
+    <div>© {new Date().getFullYear()} {DEVELOPER} · {APP_NAME}<br /><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
+    <nav aria-label="Footer">
+      <a href={u('/privacy/')}>Privacy</a>
+      <a href={u('/terms/')}>Terms</a>
+      <a href={u('/support/')}>Support</a>
+      <a href={u('/guide/')}>Guide</a>
+    </nav>
+  </div>
+</footer>

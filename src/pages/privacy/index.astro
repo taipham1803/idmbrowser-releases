@@ -1,0 +1,52 @@
+---
+import Doc from '../../layouts/Doc.astro';
+import { CONTACT_EMAIL, EFFECTIVE_DATE, DEVELOPER } from '../../config';
+---
+<Doc title="Privacy Policy" description="Fetchly Browser privacy policy: no account, no tracking, no ad SDKs. Your data stays on your device.">
+  <h1>Privacy Policy</h1>
+  <p class="updated">Effective date: {EFFECTIVE_DATE}</p>
+  <p>Fetchly Browser (&ldquo;Fetchly&rdquo;, &ldquo;the app&rdquo;) is developed by {DEVELOPER}. This policy explains what the app does and does not do with your information. In short: we built Fetchly so that we do not need your data.</p>
+
+  <h2>Summary</h2>
+  <ul>
+    <li>No account is required, and none exists.</li>
+    <li>No tracking, no analytics profiles, no advertising SDKs.</li>
+    <li>Browsing history, downloads and settings stay on your device.</li>
+    <li>Anonymous crash diagnostics only, via Firebase Crashlytics.</li>
+    <li>Purchases are handled by Apple.</li>
+  </ul>
+
+  <h2>Information that stays on your device</h2>
+  <p>Your browsing history, bookmarks, tabs, downloaded files, library, playlists, playback positions, Private Vault contents and app settings are stored locally on your iPhone or iPad. We do not receive them and cannot access them. If you use iCloud device backups, Apple may include app data in your backup under Apple&rsquo;s own privacy terms.</p>
+
+  <h2>Crash diagnostics</h2>
+  <p>The app uses Firebase Crashlytics (a Google service) to collect anonymous crash reports so we can fix bugs. These reports contain technical information such as device model, iOS version, app version and the stack trace at the time of the crash. They do not include your browsing history, the pages you visit, your downloads or any information that identifies you personally.</p>
+
+  <h2>Purchases</h2>
+  <p>Fetchly Pro subscriptions and the lifetime purchase are processed by Apple through the App Store. We do not receive your payment details or Apple ID. We only receive confirmation from Apple, on your device, that Pro is unlocked.</p>
+
+  <h2>Filter lists and site policy updates</h2>
+  <p>To keep ad and tracker blocking effective, and to keep a list of sites where downloads are disabled up to date, the app fetches static files from this website (hosted on GitHub Pages). These requests contain no account, no identifiers and no personal data. As with any web request, the hosting provider may process standard technical data such as your IP address in its server logs, under its own privacy policy.</p>
+
+  <h2>Websites you visit</h2>
+  <p>Fetchly is a web browser. When you open a website, your device connects directly to that site, which is subject to its own privacy policy. Fetchly&rsquo;s ad and tracker blocking reduces what those sites can learn about you, and private tabs do not save history.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><strong>Face ID:</strong> used only on your device to unlock the Private Vault. We never receive biometric data.</li>
+    <li><strong>Photos:</strong> only if you choose to export a download to your Photos library.</li>
+    <li><strong>Notifications / Live Activities:</strong> used to show download progress on your Lock Screen.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Fetchly does not knowingly collect personal information from anyone, including children under 13. Because the app collects no personal data, there is nothing to delete or disclose. Parents and guardians can contact us with any concern.</p>
+
+  <h2>Your rights</h2>
+  <p>Because we do not hold personal data about you, there is generally nothing to access, correct or delete. You can remove all app data at any time by deleting the app. Contact us if you have any question about your privacy.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If we change this policy we will update the effective date above. Material changes will be reflected in the app or on this page.</p>
+
+  <h2>Contact</h2>
+  <p>Questions? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+</Doc>

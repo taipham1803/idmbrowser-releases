@@ -1,0 +1,29 @@
+---
+import Doc from '../../layouts/Doc.astro';
+import { u } from '../../lib/url';
+---
+<Doc title="Test media" description="Synthetic test media for App Review and QA." noindex>
+  <div class="tm">
+    <h1>Fetchly test media</h1>
+    <p class="muted">This page hosts synthetic, rights-free media generated for App Review and QA of video detection and downloads. It contains a test pattern and a sine tone only.</p>
+
+    <h2>MP4 video (720p, H.264/AAC)</h2>
+    <video controls playsinline preload="metadata" src={u('/test-media/sample-720p.mp4')}></video>
+
+    <h2>HLS video (360p / 720p / 1080p)</h2>
+    <video controls playsinline preload="metadata" src={u('/test-media/hls/master.m3u8')}>
+      <source src={u('/test-media/hls/master.m3u8')} type="application/vnd.apple.mpegurl" />
+    </video>
+    <p class="muted">HLS plays natively in Safari. Master playlist: <a href={u('/test-media/hls/master.m3u8')}>master.m3u8</a></p>
+
+    <h2>Audio (M4A)</h2>
+    <audio controls preload="metadata" src={u('/test-media/sample-audio.m4a')}></audio>
+
+    <h2>Direct download links</h2>
+    <ul>
+      <li><a href={u('/test-media/sample-720p.mp4')} download>sample-720p.mp4</a></li>
+      <li><a href={u('/test-media/sample-audio.m4a')} download>sample-audio.m4a</a></li>
+      <li><a href={u('/test-media/hls/master.m3u8')}>hls/master.m3u8</a></li>
+    </ul>
+  </div>
+</Doc>

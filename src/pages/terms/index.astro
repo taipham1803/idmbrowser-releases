@@ -1,0 +1,50 @@
+---
+import Doc from '../../layouts/Doc.astro';
+import { u } from '../../lib/url';
+import { CONTACT_EMAIL, EFFECTIVE_DATE, DEVELOPER } from '../../config';
+---
+<Doc title="Terms of Use" description="Terms of use for Fetchly Browser, including acceptable use and subscription terms.">
+  <h1>Terms of Use</h1>
+  <p class="updated">Effective date: {EFFECTIVE_DATE}</p>
+  <p>By downloading or using Fetchly Browser (&ldquo;the app&rdquo;), provided by {DEVELOPER}, you agree to these terms. If you do not agree, please do not use the app.</p>
+
+  <h2>License</h2>
+  <p>We grant you a personal, non-exclusive, non-transferable, revocable license to use the app on Apple devices that you own or control, subject to the Apple Media Services Terms and the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard End User License Agreement</a>, which apply to this app.</p>
+
+  <h2>Acceptable use</h2>
+  <ul>
+    <li>Only download or save content that you own, or for which you have the permission or legal right to do so.</li>
+    <li>You are solely responsible for respecting copyright, licenses and the terms of service of any website you visit.</li>
+    <li>Do not use the app for unlawful purposes, to infringe the rights of others, or to circumvent technical protection or digital rights management.</li>
+    <li>Downloads are disabled on platforms whose terms of service forbid them. Do not attempt to work around this restriction.</li>
+    <li>Do not reverse engineer, resell or redistribute the app.</li>
+  </ul>
+  <p>Fetchly is a general-purpose browser. We do not host, store or control the content you access through it and are not responsible for third-party websites.</p>
+
+  <h2>Free and Pro plans</h2>
+  <p>The app is free to use with limits described on our website and in the app. Fetchly Pro unlocks additional features and is offered as an auto-renewing subscription or a one-time lifetime purchase.</p>
+
+  <h2>Subscriptions</h2>
+  <ul>
+    <li>Fetchly Pro (yearly) is billed per year at the price shown in the App Store ($2.99 USD in the United States; local prices vary).</li>
+    <li>Payment is charged to your Apple ID account at confirmation of purchase.</li>
+    <li>The subscription renews automatically unless it is cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the end of the current period at the then-current price.</li>
+    <li>You can manage or cancel your subscription at any time in Settings, then your name, then Subscriptions on your device. Deleting the app does not cancel a subscription.</li>
+    <li>Any unused portion of a free trial period, if offered, is forfeited when you purchase a subscription.</li>
+  </ul>
+
+  <h2>Lifetime purchase</h2>
+  <p>The lifetime option is a single, non-consumable purchase ($9.99 USD in the United States) that unlocks Pro features for as long as the app is offered. It is not a subscription and does not renew. It can be restored on devices signed in with the same Apple ID using Restore Purchases. Refunds are handled by Apple under its policies.</p>
+
+  <h2>Disclaimer</h2>
+  <p>The app is provided &ldquo;as is&rdquo; without warranties of any kind. To the maximum extent permitted by law, we are not liable for any indirect, incidental or consequential damages, or for any loss of data, arising from your use of the app or from content you access or download.</p>
+
+  <h2>Termination</h2>
+  <p>We may suspend or discontinue the app or your access if you violate these terms. You can stop using the app at any time by deleting it.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms from time to time. The effective date above shows when they were last changed. Continued use of the app means you accept the updated terms.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about these terms: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also our <a href={u('/privacy/')}>Privacy Policy</a>.</p>
+</Doc>

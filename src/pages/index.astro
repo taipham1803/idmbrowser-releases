@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import IPad from '../components/IPad.astro';
+import Screenshots from '../components/Screenshots.astro';
+import Pricing from '../components/Pricing.astro';
+import Faq from '../components/Faq.astro';
+import { u } from '../lib/url';
+import { APP_NAME, DEVELOPER, APP_STORE_URL } from '../config';
+const ld = {
+  '@context': 'https://schema.org', '@type': 'MobileApplication', name: APP_NAME, operatingSystem: 'iOS, iPadOS',
+  applicationCategory: 'UtilitiesApplication', author: { '@type': 'Person', name: DEVELOPER }, downloadUrl: APP_STORE_URL,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+<Base title={APP_NAME}>
+  <Header />
+  <main>
+    <Hero />
+    <Features />
+    <IPad />
+    <Screenshots />
+    <Pricing />
+    <section id="faq"><div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2><p>More in the <a href={u('/support/')}>support center</a> and the <a href={u('/guide/')}>user guide</a>.</p></div>
+      <Faq />
+    </div></section>
+  </main>
+  <Footer />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Base>

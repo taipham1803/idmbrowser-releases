@@ -1,0 +1,21 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { u } from '../lib/url';
+// Reads public/screens/{iphone,ipad}/*.png at build time; hidden when empty.
+const list = (dir: string) => {
+  const p = path.join(process.cwd(), 'public/screens', dir);
+  return fs.existsSync(p) ? fs.readdirSync(p).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort() : [];
+};
+const iphone = list('iphone');
+const ipad = list('ipad');
+---
+{(iphone.length > 0 || ipad.length > 0) && (
+  <section id="screens">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Screenshots</span><h2>See it in action</h2></div>
+    </div>
+    {iphone.length > 0 && <div class="shots reveal">{iphone.map((f, i) => <img src={u(`/screens/iphone/${f}`)} alt={`Fetchly Browser on iPhone, screenshot ${i + 1}`} loading="lazy" decoding="async" />)}</div>}
+    {ipad.length > 0 && <div class="shots ipad reveal">{ipad.map((f, i) => <img src={u(`/screens/ipad/${f}`)} alt={`Fetchly Browser on iPad, screenshot ${i + 1}`} loading="lazy" decoding="async" />)}</div>}
+  </section>
+)}

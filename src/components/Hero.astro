@@ -1,0 +1,49 @@
+---
+import { u } from '../lib/url';
+import StoreBadge from './StoreBadge.astro';
+---
+<section class="hero">
+  <div class="glow" style="width:520px;height:520px;top:-120px;right:-80px"></div>
+  <div class="glow" style="width:420px;height:420px;bottom:-160px;left:-120px;background:rgba(123,92,255,.16)"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">For iPhone &amp; iPad</span>
+      <h1>Browse ad&#8209;free.<br /><span class="grad-text">Save anything.</span><br />Keep listening.</h1>
+      <p class="lead">Fetchly Browser is the private, fast web browser with built-in ad and tracker blocking, background playback and a download manager that stays out of your way.</p>
+      <div class="cta">
+        <StoreBadge />
+        <a class="btn" href={u('/guide/')}>How it works</a>
+      </div>
+      <p class="meta">Free to use · Pro from $2.99/year or $9.99 lifetime</p>
+    </div>
+    <div class="hero-media reveal" style="--d:.1s">
+      <div class="phone" id="hero-phone">
+        <video class="phone-video" id="hero-video" autoplay muted loop playsinline preload="metadata" poster={u('/media/hero-poster.jpg')} aria-label="Fetchly Browser demo">
+          <source src={u('/media/hero.mp4')} type="video/mp4" />
+        </video>
+        <div class="mock" role="img" aria-label="Illustration of Fetchly Browser with a floating Download pill on a video">
+          <div class="notch"></div>
+          <div class="bar"><span>🔒 example.com</span><span class="shield">🛡 27</span></div>
+          <div class="page">
+            <div class="vid"><span class="pill">⬇ Download</span></div>
+            <div class="line" style="width:80%"></div><div class="line" style="width:60%"></div><div class="line" style="width:70%"></div>
+          </div>
+          <svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" /><circle class="tr" cx="22" cy="22" r="18" /><circle class="pg" cx="22" cy="22" r="18" /></svg>
+          <div class="sheet"><h4>Choose quality</h4><div class="q"><span>360p</span><span>Video</span></div><div class="q sel"><span>720p</span><span>Video</span></div><div class="q"><span>1080p</span><span>Pro</span></div><div class="q"><span>Audio only</span><span>M4A</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Swap in the real video only once it actually has data; otherwise the CSS mockup stays.
+    const v = document.getElementById('hero-video') as HTMLVideoElement | null;
+    const phone = document.getElementById('hero-phone');
+    if (v && phone) {
+      const show = () => phone.classList.add('has-video');
+      v.addEventListener('loadeddata', show, { once: true });
+      v.addEventListener('error', () => phone.classList.remove('has-video'));
+      v.querySelector('source')?.addEventListener('error', () => phone.classList.remove('has-video'));
+      if (v.readyState >= 2) show();
+    }
+  </script>
+</section>

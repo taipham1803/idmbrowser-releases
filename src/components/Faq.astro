@@ -1,0 +1,8 @@
+---
+import { faqs } from '../lib/faq';
+---
+<div class="faq">
+  {faqs.map(([q, a], i) => (
+    <details class="q reveal" style={`--d:${(i % 4) * 0.04}s`}><summary>{q}</summary><p>{a}</p></details>
+  ))}
+</div>

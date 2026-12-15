@@ -1,0 +1,27 @@
+---
+import Doc from '../../layouts/Doc.astro';
+import Ill from '../../components/Ill.astro';
+const steps = [
+  ['getting-started', 'Getting started', 'start', ['Open Fetchly and type a search or address in the bar at the bottom.', 'Swipe through the animated tips on first launch. You can replay them any time from Settings, then Guide.', 'Open the tab switcher to add tabs or start a private tab.']],
+  ['blocking-ads', 'Blocking ads', 'shield', ['Ad and tracker blocking is on by default.', 'The shield in the address bar shows how many items were blocked on the current page.', 'Tap the shield to pause blocking for a site. Pro adds advanced cosmetic and anti-tracking filters and custom filter lists.']],
+  ['background-playback', 'Background playback', 'wave', ['Start any audio or video, then go Home, switch apps or lock the screen: it keeps playing.', 'Use the Lock Screen or Control Center controls to pause, skip and seek.', 'Tap the Picture-in-Picture button on a video to keep watching in a floating window.']],
+  ['downloading', 'Downloading media', 'pill', ['When a page has a video you are allowed to save, a floating Download pill appears at its top-right corner.', 'Tap it and choose a quality, for example 360p, 720p or 1080p. Free covers up to 720p; Pro unlocks every quality.', 'Choose Audio only to save just the sound (Pro).', 'Only download content you own or have permission to save. Downloads are disabled on platforms whose terms forbid it.']],
+  ['download-manager', 'Download manager', 'rows', ['Open Downloads to see everything in progress with a live progress bar.', 'Pause, resume or cancel any item. Extra items wait in the queue; Pro runs up to 5 in parallel.', 'Turn on Wi-Fi only in Settings to avoid using mobile data.', 'Interrupted downloads auto-resume, and progress shows on your Lock Screen with a Live Activity.']],
+  ['library', 'Library & player', 'library', ['Finished downloads live in the Library, ready for offline playback.', 'Build playlists, set a sleep timer, change speed, and pick up where you left off thanks to saved resume positions.', 'Export any file to Files or Photos with the share button.']],
+  ['left-hand-mode', 'Left-hand mode', 'hand', ['Open Settings and switch on Left-hand mode.', 'The toolbar and player controls mirror so everything is within reach of your left thumb, and the Download pill moves to the left corner of videos.']],
+  ['private-vault', 'Private Vault', 'vault', ['Move files into the Vault from the Library. It is locked with Face ID (Pro).', 'Use private tabs when you do not want history saved.']],
+  ['ipad-tips', 'iPad tips', 'start', ['Switch pages from the top tab bar.', 'Use Split View or Slide Over to browse alongside another app.', 'Keyboard shortcuts: Cmd+T new tab, Cmd+W close tab, Cmd+L address bar, Cmd+R reload.']],
+  ['app-icon', 'Changing the app icon', 'icons', ['Open Settings, then App Icon.', 'Pick one of five alternate icons. They are free for everyone.']],
+];
+---
+<Doc title="User Guide" description="How to use Fetchly Browser: blocking ads, background playback, downloading, left-hand mode and more.">
+  <h1>User Guide</h1>
+  <p class="muted">Short, scannable steps for every feature.</p>
+  <nav class="toc" aria-label="Sections">{steps.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
+  {steps.map(([id, t, k, items]) => (
+    <section id={id} class="card gstep reveal" style="padding:24px;margin:20px 0">
+      <div><h2>{t}</h2><ul>{(items as string[]).map((i) => <li>{i}</li>)}</ul></div>
+      <Ill kind={k as string} />
+    </section>
+  ))}
+</Doc>

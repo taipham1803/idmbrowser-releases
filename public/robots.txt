@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /idmbrowser-releases/test-media/
+
+Sitemap: https://taipham1803.github.io/idmbrowser-releases/sitemap-index.xml

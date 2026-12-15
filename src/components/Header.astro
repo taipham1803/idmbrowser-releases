@@ -1,0 +1,15 @@
+---
+import { u } from '../lib/url';
+import { APP_NAME } from '../config';
+---
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href={u('/')}><img src={u('/favicon.svg')} alt="" width="30" height="30" />{APP_NAME}</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href={u('/#features')}>Features</a>
+      <a class="hide-s" href={u('/#pricing')}>Pricing</a>
+      <a href={u('/guide/')}>Guide</a>
+      <a href={u('/support/')}>Support</a>
+    </nav>
+  </div>
+</header>
