@@ -2,7 +2,7 @@
 import Doc from '../../layouts/Doc.astro';
 import { CONTACT_EMAIL, EFFECTIVE_DATE, DEVELOPER } from '../../config';
 ---
-<Doc title="Privacy Policy" description="Fetchly Browser privacy policy: no account, no tracking, no ad SDKs. Your data stays on your device.">
+<Doc title="Privacy Policy" description="Fetchly Browser privacy policy: no account, your browsing data stays on your device, ads only on the free plan.">
   <h1>Privacy Policy</h1>
   <p class="updated">Effective date: {EFFECTIVE_DATE}</p>
   <p>Fetchly Browser (&ldquo;Fetchly&rdquo;, &ldquo;the app&rdquo;) is developed by {DEVELOPER}. This policy explains what the app does and does not do with your information. In short: we built Fetchly so that we do not need your data.</p>
@@ -10,7 +10,8 @@ import { CONTACT_EMAIL, EFFECTIVE_DATE, DEVELOPER } from '../../config';
   <h2>Summary</h2>
   <ul>
     <li>No account is required, and none exists.</li>
-    <li>No tracking, no analytics profiles, no advertising SDKs.</li>
+    <li>The free plan shows ads from Google AdMob. Fetchly Pro has no ads.</li>
+    <li>Ads are personalised only if you allow tracking when iOS asks (and, in the EEA/UK, give consent).</li>
     <li>Browsing history, downloads and settings stay on your device.</li>
     <li>Anonymous crash diagnostics only, via Firebase Crashlytics.</li>
     <li>Purchases are handled by Apple.</li>
@@ -21,6 +22,10 @@ import { CONTACT_EMAIL, EFFECTIVE_DATE, DEVELOPER } from '../../config';
 
   <h2>Crash diagnostics</h2>
   <p>The app uses Firebase Crashlytics (a Google service) to collect anonymous crash reports so we can fix bugs. These reports contain technical information such as device model, iOS version, app version and the stack trace at the time of the crash. They do not include your browsing history, the pages you visit, your downloads or any information that identifies you personally.</p>
+
+  <h2>Advertising (free plan)</h2>
+  <p>The free version of Fetchly shows ads served by Google AdMob: a banner in the Downloads and Library tabs, one ad card on the new-tab page, an occasional full-screen ad when you open a file you just downloaded, and an optional video ad you can choose to watch for extra downloads. Ads never appear on the websites you browse, and AdMob never receives your browsing history, the pages you visit or your downloads.</p>
+  <p>To serve and measure ads, Google may collect device information such as your IP address, device model, iOS version, app interactions with ads and, only if you allow tracking in the iOS prompt, your device&rsquo;s advertising identifier (IDFA). If you decline, ads are not personalised. In the European Economic Area, the UK and Switzerland, you are asked for consent through Google&rsquo;s consent form first, and you can change your choice anytime in Settings &rsaquo; Ad privacy choices. You can also turn off tracking in iOS Settings &rsaquo; Privacy &amp; Security &rsaquo; Tracking. Google&rsquo;s use of this data is described at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>. Buying Fetchly Pro removes all ads.</p>
 
   <h2>Purchases</h2>
   <p>Fetchly Pro subscriptions and the lifetime purchase are processed by Apple through the App Store. We do not receive your payment details or Apple ID. We only receive confirmation from Apple, on your device, that Pro is unlocked.</p>
@@ -36,6 +41,7 @@ import { CONTACT_EMAIL, EFFECTIVE_DATE, DEVELOPER } from '../../config';
     <li><strong>Face ID:</strong> used only on your device to unlock the Private Vault. We never receive biometric data.</li>
     <li><strong>Photos:</strong> only if you choose to export a download to your Photos library.</li>
     <li><strong>Notifications / Live Activities:</strong> used to show download progress on your Lock Screen.</li>
+    <li><strong>Tracking (App Tracking Transparency):</strong> optional, free plan only, used to personalise ads. Declining does not limit any feature.</li>
   </ul>
 
   <h2>Children</h2>

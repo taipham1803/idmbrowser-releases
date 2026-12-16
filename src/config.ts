@@ -4,4 +4,4 @@ export const APP_NAME = 'Fetchly Browser';
 export const DEVELOPER = 'Tai Pham';
 export const CONTACT_EMAIL = 'codedesigndev@gmail.com';
 export const SITE_ORIGIN = 'https://taipham1803.github.io';
-export const EFFECTIVE_DATE = '2026-12-15';
+export const EFFECTIVE_DATE = '2026-12-16';
