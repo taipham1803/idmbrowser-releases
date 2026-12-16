@@ -1,16 +1,12 @@
 ---
 import { u } from '../../lib/url';
-const clips = [
-  { slug: 'sunset-plasma', title: 'Sunset Plasma', dur: '0:20', meta: '8.4K views · 5 days ago' },
-  { slug: 'lagoon-glow', title: 'Lagoon Glow', dur: '0:20', meta: '5.1K views · 1 week ago' },
-];
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Aurora Drift — Driftwave Studio</title>
+  <title>Big Buck Bunny — Open Movie Demo</title>
   <meta name="robots" content="noindex" />
   <meta name="color-scheme" content="light dark" />
   <style is:global>
@@ -48,43 +44,28 @@ const clips = [
 <body>
   <header class="top">
     <div class="avatar" aria-hidden="true"></div>
-    <div class="chan">Driftwave Studio<small>Ambient visuals &amp; soundscapes</small></div>
+    <div class="chan">Open Movie Club<small>Creative Commons films &amp; music</small></div>
     <span class="sub">Subscribe</span>
   </header>
   <main>
     <section class="hero">
-      <video controls playsinline preload="metadata" poster={u('/demo/aurora-drift/poster.jpg')} src={u('/demo/aurora-drift/master.m3u8')}>
-        <source src={u('/demo/aurora-drift/master.m3u8')} type="application/vnd.apple.mpegurl" />
+      <video controls playsinline preload="metadata" poster={u('/demo/big-buck-bunny/poster.jpg')} src={u('/demo/big-buck-bunny/master.m3u8')}>
+        <source src={u('/demo/big-buck-bunny/master.m3u8')} type="application/vnd.apple.mpegurl" />
       </video>
-      <h1>Aurora Drift — 20 Seconds of Calm</h1>
-      <div class="meta">12K views · 2 days ago</div>
-      <p class="desc">Slow, flowing ribbons of light in deep blues and violets, paired with a soft ambient pad. Made for focus, winding down, or leaving on a second screen.</p>
-    </section>
-
-    <h2>More from Driftwave Studio</h2>
-    <section class="grid">
-      {clips.map((c) => (
-        <article class="card">
-          <div class="thumb">
-            <video controls playsinline preload="none" poster={u(`/demo/${c.slug}/poster.jpg`)} src={u(`/demo/${c.slug}/master.m3u8`)}>
-              <source src={u(`/demo/${c.slug}/master.m3u8`)} type="application/vnd.apple.mpegurl" />
-            </video>
-          </div>
-          <h3>{c.title}</h3>
-          <div class="meta">{c.dur} · {c.meta}</div>
-        </article>
-      ))}
+      <h1>Big Buck Bunny — A Sunny Morning in the Meadow</h1>
+      <div class="meta">10 seconds · 360p, 720p and 1080p</div>
+      <p class="desc">A short scene from the Blender Foundation's open movie, with a light ukulele soundtrack. Use it to try downloads in every quality, background playback and the library.</p>
     </section>
 
     <h2>Listen</h2>
     <section class="card audio">
       <div class="art" aria-hidden="true"></div>
-      <div class="info"><h3>Ambient Pad</h3><div class="meta">1:00 · Driftwave Studio</div></div>
-      <audio controls preload="none" src={u('/demo/ambient-pad.m4a')}></audio>
+      <div class="info"><h3>Carefree</h3><div class="meta">1:00 · Kevin MacLeod</div></div>
+      <audio controls preload="none" src={u('/demo/carefree.m4a')}></audio>
     </section>
 
-    <a class="dl" href={u('/demo/aurora-drift.mp4')} download>Download the MP4</a>
+    <a class="dl" href={u('/demo/big-buck-bunny.mp4')} download>Download the MP4</a>
   </main>
-  <footer>&copy; Driftwave Studio. Demo content.</footer>
+  <footer>“Big Buck Bunny” © Blender Foundation, peach.blender.org, CC BY 3.0. Music: “Carefree” by Kevin MacLeod (incompetech.com), CC BY 4.0. Edited (trimmed, soundtrack added) for this demo.</footer>
 </body>
 </html>

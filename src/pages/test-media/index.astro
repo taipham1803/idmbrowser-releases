@@ -2,10 +2,10 @@
 import Doc from '../../layouts/Doc.astro';
 import { u } from '../../lib/url';
 ---
-<Doc title="Test media" description="Synthetic test media for App Review and QA." noindex>
+<Doc title="Test media" description="Sample media for trying Fetchly downloads." noindex>
   <div class="tm">
     <h1>Fetchly test media</h1>
-    <p class="muted">This page hosts synthetic, rights-free media generated for App Review and QA of video detection and downloads. It contains a test pattern and a sine tone only.</p>
+    <p class="muted">Sample media for trying Fetchly: video detection, downloads in every quality, background playback, and saving images and documents. All of it is Creative Commons licensed (credits below).</p>
 
     <h2>MP4 video (720p, H.264/AAC)</h2>
     <video controls playsinline preload="metadata" src={u('/test-media/sample-720p.mp4')}></video>
@@ -19,11 +19,17 @@ import { u } from '../../lib/url';
     <h2>Audio (M4A)</h2>
     <audio controls preload="metadata" src={u('/test-media/sample-audio.m4a')}></audio>
 
+    <h2>Image</h2>
+    <img src={u('/test-media/sample-photo.jpg')} alt="A sunny meadow from Big Buck Bunny" style="width:100%;border-radius:12px" />
+
     <h2>Direct download links</h2>
     <ul>
       <li><a href={u('/test-media/sample-720p.mp4')} download>sample-720p.mp4</a></li>
       <li><a href={u('/test-media/sample-audio.m4a')} download>sample-audio.m4a</a></li>
+      <li><a href={u('/test-media/sample-photo.jpg')} download>sample-photo.jpg</a></li>
+      <li><a href={u('/test-media/sample-document.pdf')}>sample-document.pdf</a></li>
       <li><a href={u('/test-media/hls/master.m3u8')}>hls/master.m3u8</a></li>
     </ul>
+    <p class="muted">“Big Buck Bunny” © Blender Foundation, peach.blender.org, CC BY 3.0. Music: “Carefree” by Kevin MacLeod (incompetech.com), CC BY 4.0. Trimmed, with the soundtrack added, for this page.</p>
   </div>
 </Doc>
