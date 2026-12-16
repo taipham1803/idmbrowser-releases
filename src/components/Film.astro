@@ -1,0 +1,31 @@
+---
+import { u } from '../lib/url';
+---
+<section id="film">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">See it in action</span>
+      <h2>Fetchly in <span class="grad-text">47 seconds.</span></h2>
+      <p>Real footage from the app on iPhone and iPad. Turn the sound on for the music.</p>
+    </div>
+    <div class="film reveal" style="--d:.1s">
+      <video id="film-video" controls muted playsinline loop preload="none" poster={u('/media/promo-poster.jpg')} aria-label="Fetchly Browser promo film">
+        <source src={u('/media/promo.mp4')} type="video/mp4" />
+      </video>
+    </div>
+  </div>
+  <script>
+    // Start (muted) once the film scrolls into view; the visitor can unmute with the controls.
+    const v = document.getElementById('film-video') as HTMLVideoElement | null;
+    if (v && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      new IntersectionObserver((es, io) => {
+        if (es.some((e) => e.isIntersecting)) { v.play().catch(() => {}); io.disconnect(); }
+      }, { threshold: 0.4 }).observe(v);
+    }
+  </script>
+</section>
+<style>
+  .film{max-width:1040px;margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid var(--stroke);
+    box-shadow:0 40px 90px -40px rgba(61,107,255,.55);background:#f5f6fa}
+  .film video{display:block;width:100%;aspect-ratio:16/9;background:#f5f6fa}
+</style>
