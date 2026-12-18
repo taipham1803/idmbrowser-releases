@@ -1,5 +1,5 @@
 // Single place for site-wide constants.
-export const APP_STORE_URL = 'https://apps.apple.com/app/id0000000000'; // TODO: swap in the real App Store id
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6847798881';
 export const APP_NAME = 'Fetchly Browser';
 export const DEVELOPER = 'Tai Pham';
 export const CONTACT_EMAIL = 'codedesigndev@gmail.com';
